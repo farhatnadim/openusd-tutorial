@@ -9,3 +9,4 @@ if(NOT COMMAND add_usd_example)
 endif()
 
 add_usd_example(01_stage main.cpp LIBS usd)
+target_compile_features(01_stage PRIVATE cxx_std_23)
