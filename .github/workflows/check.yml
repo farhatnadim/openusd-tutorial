@@ -1,6 +1,6 @@
 # make check on every pull request and on main, in the image that
 # .github/workflows/ci-image.yml builds from ci/Dockerfile (OpenUSD in
-# /opt/USD, clang-repl 23): the tree checks (make check-tree), then every
+# /opt/USD, GCC 14, clang-repl 23): the tree checks (make check-tree), then every
 # lesson built and run, compiled and in the REPL. The image tag below is the
 # record of the OpenUSD commit and the clang-repl version that CI uses; a new
 # image lands as a change of that tag. The job is named check because the
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
-      image: ghcr.io/farhatnadim/openusd-tutorial-ci:usd-6792941c5-clang23
+      image: ghcr.io/farhatnadim/openusd-tutorial-ci:usd-6792941c5-gcc14-clang23
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

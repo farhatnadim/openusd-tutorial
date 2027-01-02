@@ -18,24 +18,29 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
-# GCC 13 and make (build-essential), CMake, git for FetchContent and the tree
-# checks, Python for build_usd.py, scripts/check_tree.py and cpp-repl, and
-# libgl-dev because cmake/OpenUSDExample.cmake calls find_package(OpenGL).
-# python3-dev is for cpp-repl only: its usd profile asks for Python.h when
-# OpenUSD has no Python support (farhatnadim/cpp_repl#35). No OpenUSD header
-# includes Python.h here, because the define is off.
+# GCC 14, make, CMake, git for FetchContent and the tree checks, Python for
+# build_usd.py, scripts/check_tree.py and cpp-repl, and libgl-dev because
+# cmake/OpenUSDExample.cmake calls find_package(OpenGL). python3-dev is for
+# cpp-repl only: its usd profile asks for Python.h when OpenUSD has no Python
+# support (farhatnadim/cpp_repl#35). No OpenUSD header includes Python.h here,
+# because the define is off. GCC 14 is needed for <print> (C++23).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential \
       ca-certificates \
       cmake \
       curl \
+      g++-14 \
+      gcc-14 \
       git \
       libgl-dev \
       make \
       python3 \
       python3-dev \
  && rm -rf /var/lib/apt/lists/*
+
+# GCC 14 as the default compiler: the lessons need <print> (C++23).
+ENV CC=gcc-14 CXX=g++-14
 
 # gh comes from cli.github.com: the gh 2.45 of Ubuntu 24.04 has no
 # closingIssuesReferences, which the step "The pull request closes an issue"
@@ -54,7 +59,7 @@ RUN chmod 0644 /etc/apt/keyrings/githubcli-archive-keyring.gpg /etc/apt/keyrings
  && clang-repl-23 --version
 
 # clang++ and clang-repl with no version suffix, as repl/TUTORIAL.md calls
-# them. CMake still finds c++ (GCC 13) first for the lessons.
+# them. CMake uses GCC 14 for the lessons (CC/CXX above).
 ENV PATH=/usr/lib/llvm-23/bin:${PATH}
 
 # OpenUSD with no Python, no imaging and no tools: the lessons are C++ and

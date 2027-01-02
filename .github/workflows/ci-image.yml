@@ -1,9 +1,9 @@
-# The image of the check job: ci/Dockerfile, OpenUSD in /opt/USD and
+# The image of the check job: ci/Dockerfile, OpenUSD in /opt/USD, GCC 14 and
 # clang-repl 23, pushed to ghcr.io/farhatnadim/openusd-tutorial-ci. A person
 # starts this workflow (Actions, ci-image, Run workflow); a check run never
 # builds OpenUSD. The plan is plans/objective-1-ci-openusd-image.md (issue #5).
 #
-# The tag is usd-<OpenUSD commit, 9 characters, or the tag>-clang23, and it
+# The tag is usd-<OpenUSD commit, 9 characters, or the tag>-gcc14-clang23, and it
 # is written one time: the run stops when the tag exists. A new OpenUSD
 # commit or a new clang gets a new tag, and check.yml moves to it by pull
 # request.
@@ -38,7 +38,7 @@ jobs:
             ''|*[!0-9a-f]*) short="$REF" ;;
             *)              short="${REF:0:9}" ;;
           esac
-          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}-ci:usd-${short}-clang23" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}-ci:usd-${short}-gcc14-clang23" >> "$GITHUB_OUTPUT"
 
       - uses: docker/login-action@v3
         with:
